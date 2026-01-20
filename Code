@@ -1,0 +1,31 @@
+bool isValid(char * s){
+    int len = strlen(s);
+    if(len == 0) return true;
+
+    // Stack for opening brackets
+    char* stack = (char*)malloc(len);
+    int top = -1;
+
+    for(int i = 0; i < len; i++){
+        char c = s[i];
+        if(c == '(' || c == '[' || c == '{'){
+            stack[++top] = c; // push to stack
+        } else {
+            if(top == -1) { // stack empty, no matching opening
+                free(stack);
+                return false;
+            }
+            char open = stack[top--]; // pop
+            if((c == ')' && open != '(') ||
+               (c == ']' && open != '[') ||
+               (c == '}' && open != '{')){
+                free(stack);
+                return false;
+            }
+        }
+    }
+
+    bool valid = (top == -1); // stack should be empty if valid
+    free(stack);
+    return valid;
+}
